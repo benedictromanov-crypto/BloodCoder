@@ -22,7 +22,8 @@ import com.example.bloodcoder.ui.theme.BloodCoderTheme
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector) {
     object Dashboard : Screen("dashboard", "Home", Icons.Default.Home)
-    object Coder : Screen("coder", "Coder Matrix", Icons.Default.Calculate)
+    object Guide : Screen("guide", "GitHub Guide", Icons.Default.MenuBook)
+    object Coder : Screen("coder", "Coder", Icons.Default.Calculate)
     object Inventory : Screen("inventory", "Inventory", Icons.Default.Opacity)
     object Donors : Screen("donors", "Donors", Icons.Default.People)
     object Requests : Screen("requests", "Requests", Icons.Default.Warning)
@@ -38,6 +39,7 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val items = listOf(
                     Screen.Dashboard,
+                    Screen.Guide,
                     Screen.Coder,
                     Screen.Inventory,
                     Screen.Donors,
@@ -89,6 +91,9 @@ class MainActivity : ComponentActivity() {
                                 onNavigateToRequests = { navController.navigate(Screen.Requests.route) },
                                 onNavigateToInventory = { navController.navigate(Screen.Inventory.route) }
                             )
+                        }
+                        composable(Screen.Guide.route) {
+                            MobileGuideScreen()
                         }
                         composable(Screen.Coder.route) {
                             CoderScreen()

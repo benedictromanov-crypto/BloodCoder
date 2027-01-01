@@ -1,0 +1,6 @@
+{
+  "name": "BloodCoder",
+  "description": "Blood bank inventory, donor registry, blood type compatibility matrix and emergency requests application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
